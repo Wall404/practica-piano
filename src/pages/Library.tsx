@@ -176,7 +176,9 @@ export default function Library({ onOpen, onProgress, onChordTest, onPdf }: Prop
           </button>
           {lastPct !== null && <button className="chip" onClick={() => onProgress(score)}>Progreso</button>}
           {collection ? (
-            <button className="icon-btn" aria-label={`Editar ${score.title}`} onClick={() => void edit(score, file)}>✎</button>
+            <button className="icon-btn" aria-label={`Editar ${score.title}`} onClick={() => void edit(score, file)}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16.6V20h3.4l9.9-9.9-3.4-3.4L4 16.6Zm15.7-9.1a1 1 0 0 0 0-1.4l-1.8-1.8a1 1 0 0 0-1.4 0l-1.4 1.4 3.4 3.4 1.2-1.6Z" /></svg>
+            </button>
           ) : (
             <button className="icon-btn" aria-label={`Borrar ${score.title}`} onClick={() => void deleteScore(score.id).then(refresh)}>×</button>
           )}
@@ -196,7 +198,6 @@ export default function Library({ onOpen, onProgress, onChordTest, onPdf }: Prop
       }}
     >
       <header className="brand">
-        <span className="logo" aria-hidden="true" />
         <div>
           <h1>Práctica Piano</h1>
           <p>Tus partituras, en el teclado</p>
